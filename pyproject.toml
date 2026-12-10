@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lowpoly-unfold"
 dynamic = ["version"]
-description = "Re-cut a low poly papercraft template from its folded 3D model: fewer pieces, no seam shorter than a tape strip."
+description = "Rework a folded low poly papercraft model into a better template: generated glue tabs, build order, head fit, re-cut pieces."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

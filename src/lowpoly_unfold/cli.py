@@ -9,6 +9,10 @@ from . import __version__
 
 # stage name -> (module, one-line description)
 STAGES = {
+    "export": ("export", "lowpoly-trace's export with generated glue tabs and build-order numbers"),
+    "retab": ("retab", "add the YAML's extra flaps to an export that is already cut"),
+    "assembly": ("assembly", "build order from the folded model (far from the neck first, twins together)"),
+    "headfit": ("headfit", "fit the folded mask to a head mesh, with sight holes"),
     "segment": ("segment", "re-cut pieces from the folded 3D mesh (greedy, randomised restarts)"),
     "partition": ("partition", "exact re-cut by set partitioning (HiGHS, or Gurobi if installed)"),
     "evolve": ("evolve", "evolutionary search over re-cuts, scored by seams and sheets"),

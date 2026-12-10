@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from lowpoly_fold.headfit import FoldedMask, HeadFitter, HeadModel, HeadSize, SightFinder, TemplateWriter
+from lowpoly_unfold.headfit import FoldedMask, HeadFitter, HeadModel, HeadSize, SightFinder, TemplateWriter
 
 
 def helmet(radius: float = 150.0, rings: int = 14, segments: int = 24) -> dict:

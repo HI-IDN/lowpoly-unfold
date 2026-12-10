@@ -516,7 +516,7 @@ def main() -> int:
 
     import yaml
 
-    from .export import ExportContract, GluePairs
+    from lowpoly_trace.export import ExportContract, GluePairs
     parser = argparse.ArgumentParser(description="Add extra flaps to an existing export SVG.")
     parser.add_argument("--config", type=Path, required=True, help="project YAML with tabs: extra_flaps:")
     parser.add_argument("--svg", type=Path, help="export SVG (default: <folder>/<project>-export.svg)")

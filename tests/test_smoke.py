@@ -1,4 +1,4 @@
-"""Re-cut the synthetic example (lowpoly-trace's data/example, folded by lowpoly-fold) end to end."""
+"""Re-cut the synthetic example (lowpoly-trace's data/example, folded by its make -f fold3d.mk) end to end."""
 import subprocess
 import sys
 from pathlib import Path

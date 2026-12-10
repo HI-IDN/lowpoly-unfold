@@ -1,7 +1,7 @@
 import unittest
 from collections import defaultdict
 
-from lowpoly_fold.assembly import AssemblyOrder
+from lowpoly_unfold.assembly import AssemblyOrder
 from lowpoly_trace.export import PieceNumbers
 
 
