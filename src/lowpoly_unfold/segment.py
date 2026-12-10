@@ -102,7 +102,7 @@ class Mesh:
         Each vertex goes to the average of itself and its twin's reflection (centre-line
         vertices onto the centre plane), so left and right pieces lay out alike and an
         overlap test cannot pass on one side and fail on the other. Returns the largest
-        move, mm: a small geometry edit, as Helga allowed (lowpoly #68)."""
+        move, mm: a small geometry edit (lowpoly #68)."""
         new = self.points.copy()
         for i, j in self.mirror_vertex.items():
             new[i] = (self.points[i] + self.flip(self.points[j])) / 2
