@@ -36,5 +36,5 @@ evolve:
 check:
 	$(PYTHON) -m pytest -q
 
-install:
-	$(PYTHON) -m pip install -e .
+install:   # lowpoly-trace from a clone at TRACE if there is one, else from GitHub (not on PyPI yet)
+	$(PYTHON) -m pip install $(if $(wildcard $(TRACE)/pyproject.toml),-e $(TRACE),"lowpoly-trace @ git+https://github.com/HI-IDN/lowpoly-trace") -e .
