@@ -31,7 +31,7 @@ from scipy.spatial import cKDTree
 from shapely.geometry import MultiPoint, Polygon
 from shapely.ops import unary_union
 
-from .stress import SeamLoad
+from lowpoly_trace.stress import SeamLoad
 
 CLUSTER_MM = 1.0      # 3D corners this close are one vertex
 TAPE_MM = 15.0        # a seam shorter than one strip of tape is weak

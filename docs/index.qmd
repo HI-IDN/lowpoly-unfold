@@ -1,0 +1,27 @@
+---
+title: "lowpoly-unfold"
+---
+
+Re-cuts a low poly papercraft template from its folded 3D model. The PDF's split into pieces is one
+answer among many: here the faces of the folded model (`fold3d.json`, from
+[lowpoly-fold](https://hi-idn.github.io/lowpoly-fold/)) are welded into new pieces, with fewer pieces, no seam shorter than a strip of
+15 mm tape, and mirror twins kept. The result is a new flat template that
+[lowpoly-trace](https://hi-idn.github.io/lowpoly-trace/) can export for a cutting machine.
+
+## Install
+
+```sh
+git clone https://github.com/HI-IDN/lowpoly-unfold.git
+cd lowpoly-unfold
+make install        # pip install -e .; pulls lowpoly-trace from GitHub
+```
+
+## Re-cutting (prototype)
+
+`make segment MATERIAL=green` (or `PIECES=piece-11-04,piece-11-05`, twins added) cuts those pieces again from the folded 3D model (`fold3d.json`) instead of the PDF's split. The faces are welded into one mesh, made exactly mirror-symmetric (corners move about 1 mm; `--keep-shapes` skips this), and merged greedily, both twins at once. A merge is kept only if the piece still lies flat without overlapping itself and fits A4 with room for tabs. The score counts seams shorter than one 15 mm tape strip first, then tiny pieces (under 600 mm²), then pieces, seams, cuts inside a piece and seam length. A seam is one straight run, so a zigzag of short edges counts as several seams. Colour boundaries stay seams. The PDF's pieces are scored the same way for comparison. Output goes to `data/<project>/segment/`: `<name>-{pdf,new}-pieces.csv`, `-seams.csv` (length, short flag and load from `stress.py`), `-{pdf,new}.svg` (each piece flat: cuts solid, folds dashed, cuts inside a piece red) and `<name>.png` (both in 3D). `RESTARTS=n` adds randomised runs. Bowser's green goes from 26 pieces with 11 short seams to 10 pieces with 2 (both at the eyebrow, a colour boundary). The result is not yet wired into the export (issue #68).
+
+`make partition MATERIAL=green` solves the same problem exactly over a pool of candidate pieces: every piece the greedy runs build, every single face, and each grown by one neighbouring face, all checked to lie flat and fit. A set-partitioning program picks pieces so each face is in exactly one and twins are picked together; each piece is credited with the seam cost of every edge it folds, which makes the score linear. HiGHS (SciPy) is the default; `SOLVER=gurobi` uses Gurobi (the free pip licence stops at 2000 candidates, about the nose). The answer is the best over the pool, and is kept only if it beats the greedy on the full score.
+
+`make evolve MATERIAL=green` searches re-cuts with an evolutionary algorithm, scored by seams and by sheets.
+
+All three take `FOLD3D=path/fold3d.json` or `CONFIG=data/<project>/<project>.yaml` (the folded model next to it).
