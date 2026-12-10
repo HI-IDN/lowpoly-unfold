@@ -1,4 +1,4 @@
-# Rework a folded papercraft model (fold3d.json from [lowpoly-fold](https://github.com/HI-IDN/lowpoly-fold)) into a better template.
+# Rework a folded papercraft model (fold3d.json from lowpoly-fold) into a better template.
 #   make export     lowpoly-trace's export with generated glue tabs (YAML `tabs:`) and pieces numbered in build order
 #   make flaps      add the YAML's `tabs: extra_flaps:` to an export that is already cut
 #   make assembly   build order: data/<project>/assembly.json (the viewer's Assemble player) and assembly.csv
