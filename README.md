@@ -1,6 +1,6 @@
 # lowpoly-unfold
 
-Reworks a folded low poly papercraft model into a better template. Input is a template traced and folded in 3D by [lowpoly-trace](https://github.com/HI-IDN/lowpoly-trace) (`<model>.svg`, `fold3d.json`). It adds:
+Reworks a folded low poly papercraft model into a better template. Input is a template traced by [lowpoly-trace](https://github.com/HI-IDN/lowpoly-trace) and folded by [lowpoly-fold](https://github.com/HI-IDN/lowpoly-fold) (`<model>.svg`, `fold3d.json`). It adds:
 
 - **generated glue tabs**: 7.5 mm by default (half a 15 mm tape strip), mirrored between twins, never across a fold, flaps at stress points (`make export`, the YAML's `tabs:`);
 - **build order**: far from the neck first, twins together (`make assembly`); the export numbers pieces in this order;

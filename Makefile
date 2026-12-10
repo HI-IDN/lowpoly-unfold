@@ -1,4 +1,4 @@
-# Rework a folded papercraft model (fold3d.json from lowpoly-trace's `make -f fold3d.mk`) into a better template.
+# Rework a folded papercraft model (fold3d.json from [lowpoly-fold](https://github.com/HI-IDN/lowpoly-fold)) into a better template.
 #   make export     lowpoly-trace's export with generated glue tabs (YAML `tabs:`) and pieces numbered in build order
 #   make flaps      add the YAML's `tabs: extra_flaps:` to an export that is already cut
 #   make assembly   build order: data/<project>/assembly.json (the viewer's Assemble player) and assembly.csv
@@ -32,23 +32,23 @@ flaps:
 	$(PYTHON) -m lowpoly_unfold.retab --config $(CONFIG)
 
 assembly:
-	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-trace's make -f fold3d.mk first"; exit 2; }
+	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-fold first"; exit 2; }
 	$(PYTHON) -m lowpoly_unfold.assembly --fold3d $(FOLD3D)
 
 headfit:   # no rebuild: uses the fold3d.json there is
 	$(PYTHON) -m lowpoly_unfold.headfit --config $(CONFIG) $(if $(HEAD),--head $(HEAD),) $(if $(filter 1,$(COMPARE)),--compare,)
 
 segment:
-	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-trace's make -f fold3d.mk first"; exit 2; }
+	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-fold first"; exit 2; }
 	$(PYTHON) -m lowpoly_unfold.segment --fold3d $(FOLD3D) --name $(SEGMENT) $(PICK) $(if $(RESTARTS),--restarts $(RESTARTS),)
 
 partition:
-	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-trace's make -f fold3d.mk first"; exit 2; }
+	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-fold first"; exit 2; }
 	$(PYTHON) -m lowpoly_unfold.partition --fold3d $(FOLD3D) --name $(SEGMENT)-partition $(PICK) \
 	  $(if $(RESTARTS),--restarts $(RESTARTS),) $(if $(SOLVER),--solver $(SOLVER),)
 
 evolve:
-	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-trace's make -f fold3d.mk first"; exit 2; }
+	@test -f $(FOLD3D) || { echo "$(FOLD3D) not found: fold the model with lowpoly-fold first"; exit 2; }
 	$(PYTHON) -m lowpoly_unfold.evolve --fold3d $(FOLD3D) $(PICK)
 
 check:

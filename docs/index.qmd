@@ -6,7 +6,7 @@ Reworks a folded low poly papercraft model into a better template: generated glu
 
 Re-cuts a low poly papercraft template from its folded 3D model. The PDF's split into pieces is one
 answer among many: here the faces of the folded model (`fold3d.json`, from
-lowpoly-trace's `make -f fold3d.mk`) are welded into new pieces, with fewer pieces, no seam shorter than a strip of
+[lowpoly-fold](https://github.com/HI-IDN/lowpoly-fold)) are welded into new pieces, with fewer pieces, no seam shorter than a strip of
 15 mm tape, and mirror twins kept. The result is a new flat template that
 [lowpoly-trace](https://hi-idn.github.io/lowpoly-trace/) can export for a cutting machine.
 
