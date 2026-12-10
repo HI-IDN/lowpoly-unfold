@@ -1,0 +1,15 @@
+---
+title: "Quickstart"
+---
+
+The input is a model folder with the traced SVG and the folded model, made with
+[lowpoly-trace](https://hi-idn.github.io/lowpoly-trace/) and
+[lowpoly-fold](https://hi-idn.github.io/lowpoly-fold/) (or the umbrella's `make checked`):
+
+```sh
+make assembly CONFIG=data/<m>/<m>.yaml   # build order: assembly.json, assembly.csv
+make export   CONFIG=data/<m>/<m>.yaml   # export with generated tabs, numbered in build order
+make headfit  CONFIG=data/<m>/<m>.yaml   # head fit with sight holes (masks)
+make segment  CONFIG=data/<m>/<m>.yaml MATERIAL=green   # re-cut the green pieces
+lowpoly-unfold                           # one command, one subcommand per stage
+```
