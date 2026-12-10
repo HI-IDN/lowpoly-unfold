@@ -1,0 +1,12 @@
+---
+title: "Install"
+---
+
+```sh
+git clone https://github.com/HI-IDN/lowpoly-unfold.git
+cd lowpoly-unfold
+make install        # pip install -e .; lowpoly-trace from TRACE=<clone>, else from GitHub
+```
+
+Python 3.10 or newer. Gurobi is optional for `make partition SOLVER=gurobi` (`pip install -e ".[gurobi]"`).
+To run the whole pipeline instead, install the [lowpoly](https://hi-idn.github.io/lowpoly/install.html) umbrella.

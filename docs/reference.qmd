@@ -1,6 +1,21 @@
 ---
-title: "Head fit"
+title: "Reference"
 ---
+
+## Make targets
+
+| Target | What it does |
+|---|---|
+| `make export` | lowpoly-trace's export with generated tabs and build-order numbers |
+| `make flaps` | add `tabs: extra_flaps:` to an export that is already cut |
+| `make assembly` | build order: `assembly.json` (the viewer's Assemble player) and `assembly.csv` |
+| `make headfit` | head fit (`HEAD=child\|female\|male`, `COMPARE=1`) |
+| `make segment`, `partition`, `evolve` | re-cut pieces (`MATERIAL=` or `PIECES=`) |
+| `make check` | the tests |
+| `make install` | `pip install -e .` with lowpoly-trace |
+
+Every target takes `CONFIG=data/<m>/<m>.yaml`; `FOLD3D=` points at another folded model.
+
 
 ## Head fit {#head-fit}
 

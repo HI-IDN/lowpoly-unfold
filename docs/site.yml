@@ -1,0 +1,17 @@
+title: lowpoly-unfold
+description: "Rework a folded low poly papercraft model into a better template: generated tabs, build order, head fit, re-cut pieces."
+repo: lowpoly-unfold
+navbar:
+  - Home: index.qmd
+  - Install: install.qmd
+  - Quickstart: quickstart.qmd
+  - Guide: usage.qmd
+  - Reference: reference.qmd
+sidebar:
+  - index.qmd
+  - section: Getting started
+    contents: [install.qmd, quickstart.qmd]
+  - section: Guide
+    contents: [usage.qmd]
+  - section: Reference
+    contents: [reference.qmd]
