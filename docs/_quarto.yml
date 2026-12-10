@@ -28,8 +28,8 @@ website:
     left:
       - text: Home
         href: index.qmd
-      - text: lowpoly-fold
-        href: https://hi-idn.github.io/lowpoly-fold/
+      - text: lowpoly-trace
+        href: https://hi-idn.github.io/lowpoly-trace/
       - text: lowpoly-trace
         href: https://hi-idn.github.io/lowpoly-trace/
     right:
@@ -41,6 +41,7 @@ website:
     collapse-level: 1
     contents:
       - index.qmd
+      - headfit.qmd
   page-footer:
     left: 'Bowser papercraft by Remy Del Toro (2017), free for personal use'
     right:

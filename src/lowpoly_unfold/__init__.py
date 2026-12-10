@@ -1,3 +1,4 @@
-"""Re-cut a low poly papercraft template from its folded 3D model."""
+"""Rework a folded low poly papercraft model into a better template: generated tabs, build order,
+head fit and re-cut pieces."""
 
 __version__ = "0.1.0"
