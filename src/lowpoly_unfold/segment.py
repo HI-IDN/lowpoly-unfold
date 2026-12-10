@@ -94,7 +94,6 @@ class Mesh:
             for k, a, b in face.edges():
                 self.edge_faces[frozenset((a, b))].append((i, k))
         self.mirror_vertex, self.mirror_face = self._mirror()
-        self.moved_mm = 0.0
 
     def symmetrize(self) -> float:
         """Make the mesh exactly mirror-symmetric and take each face's paper shape from it.
@@ -110,7 +109,6 @@ class Mesh:
         self.points = new
         for f in self.faces:
             f.flat = _flatten(self.points[f.corners], f.flat)
-        self.moved_mm = moved
         return moved
 
     @staticmethod
