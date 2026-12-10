@@ -1,0 +1,121 @@
+[
+  {
+    "objectID": "install.html",
+    "href": "install.html",
+    "title": "Install",
+    "section": "",
+    "text": "git clone https://github.com/HI-IDN/lowpoly-unfold.git\ncd lowpoly-unfold\nmake install        # pip install -e .; lowpoly-trace from TRACE=&lt;clone&gt;, else from GitHub\nPython 3.10 or newer. Gurobi is optional for make partition SOLVER=gurobi (pip install -e \".[gurobi]\"). To run the whole pipeline instead, install the lowpoly umbrella.",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Install"
+    ]
+  },
+  {
+    "objectID": "quickstart.html",
+    "href": "quickstart.html",
+    "title": "Quickstart",
+    "section": "",
+    "text": "The input is a model folder with the traced SVG and the folded model, made with lowpoly-trace and lowpoly-fold (or the umbrella’s make checked):\nmake assembly CONFIG=data/&lt;m&gt;/&lt;m&gt;.yaml   # build order: assembly.json, assembly.csv\nmake export   CONFIG=data/&lt;m&gt;/&lt;m&gt;.yaml   # export with generated tabs, numbered in build order\nmake headfit  CONFIG=data/&lt;m&gt;/&lt;m&gt;.yaml   # head fit with sight holes (masks)\nmake segment  CONFIG=data/&lt;m&gt;/&lt;m&gt;.yaml MATERIAL=green   # re-cut the green pieces\nlowpoly-unfold                           # one command, one subcommand per stage",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Quickstart"
+    ]
+  },
+  {
+    "objectID": "reference.html",
+    "href": "reference.html",
+    "title": "Reference",
+    "section": "",
+    "text": "Target\nWhat it does\n\n\n\n\nmake export\nlowpoly-trace’s export with generated tabs and build-order numbers\n\n\nmake flaps\nadd tabs: extra_flaps: to an export that is already cut\n\n\nmake assembly\nbuild order: assembly.json (the viewer’s Assemble player) and assembly.csv\n\n\nmake headfit\nhead fit (HEAD=child\\|female\\|male, COMPARE=1)\n\n\nmake segment, partition, evolve\nre-cut pieces (MATERIAL= or PIECES=)\n\n\nmake check\nthe tests\n\n\nmake install\npip install -e . with lowpoly-trace\n\n\n\nEvery target takes CONFIG=data/&lt;m&gt;/&lt;m&gt;.yaml; FOLD3D= points at another folded model.",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#make-targets",
+    "href": "reference.html#make-targets",
+    "title": "Reference",
+    "section": "",
+    "text": "Target\nWhat it does\n\n\n\n\nmake export\nlowpoly-trace’s export with generated tabs and build-order numbers\n\n\nmake flaps\nadd tabs: extra_flaps: to an export that is already cut\n\n\nmake assembly\nbuild order: assembly.json (the viewer’s Assemble player) and assembly.csv\n\n\nmake headfit\nhead fit (HEAD=child\\|female\\|male, COMPARE=1)\n\n\nmake segment, partition, evolve\nre-cut pieces (MATERIAL= or PIECES=)\n\n\nmake check\nthe tests\n\n\nmake install\npip install -e . with lowpoly-trace\n\n\n\nEvery target takes CONFIG=data/&lt;m&gt;/&lt;m&gt;.yaml; FOLD3D= points at another folded model.",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#head-fit",
+    "href": "reference.html#head-fit",
+    "title": "Reference",
+    "section": "Head fit",
+    "text": "Head fit\nmake headfit (or python -m lowpoly_unfold.headfit --config …) puts a real head shape inside the folded model (fold3d.json): the MakeHuman base mesh (CC0) from the neck up, assets/head/makehuman-head.obj, scaled to the head’s circumference above the brows (scripts/make-head-mesh.py rebuilds it from MakeHuman). By default the wearer looks out through the model’s eye openings (the largest mirrored pair in front), so the mask is turned to face where they face; for Bowser the snout then hangs down to the chest. The head stands upright and must be completely inside the card: the fit is the smallest scale, from the eye scale (pupil distance / opening spacing) up, at which the head keeps clearance_mm of air with the card at most 5 mm into the shoulders. The mask rests as low as it can, on the crown or on the shoulders, whichever it meets first (rests_on in head-fit.json). The pupils may then sit below the eye openings; a ray straight ahead from each pupil finds where to cut a sight hole. rule: eyes restores the older fit, which centres the openings over the pupils and only reports the head room (on Bowser the crown then comes through the top). With eyes: free the mask faces the front axis and is scaled until the head just fits. Bowser: female 102 %, male 109 %, child 93 %. A run takes 10 to 15 minutes and does not change the pattern. Scaling the export itself is the next step (issue #79); until then, resize every sheet by the same percentage in Cricut Design Space.\nThe 3D viewer shows the fitted head inside the mask when head-fit-mesh.json is next to fold3d.json; the head switch hides it.\nfit:\n  head: female            # child | female | male\n  circumference_mm: 545   # optional: tape round the head above brow and ears; scales the preset\n  eye_distance_mm: 61     # optional: pupil to pupil\n  eyes: openings          # openings (default) or free\n  rule: inside            # inside (default: whole head inside) or eyes (openings over the pupils)\n  clearance_mm: 0         # air between head and card (default 0: it rests on the head)\n  sight_hole_mm: 30       # sight hole diameter with eyes: free (default 30)\n  up: +y                  # roughly up, in the folded model's axes\n  front: eyes             # the way the eye openings face, or an axis such as -y\nThe presets are rounded means (adult men and women in the style of ANSUR II, and a child of about eight); a measured circumference and pupil distance are better. One head shape is scaled for all of them; the pupil distance only moves the pupil marks.\n\n\n\nMake variable\nDescription\n\n\n\n\nHEAD=child\nFit this preset instead of the YAML’s\n\n\nCOMPARE=1\nAlso print the fit of every preset\n\n\n\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\nhead-fit.json\nHead used, scale, eyes, eye_scale_range (scales that keep each pupil 5 mm inside its opening), mask size at that scale, pupil position, tip_deg, tightest_mm (head room), and per eye: through (card or opening), the piece, distance ahead and the hole centre on the flat piece (flat_mm, pattern millimetres before scaling)\n\n\nhead-fit-mesh.json\nThe fitted head and shoulders in the folded model’s axes, for the 3D viewer\n\n\nhead-fit-views.svg\nA4: front and side of the scaled mask with the head and lines of sight\n\n\nhead-fit-eyes.svg\nA4 at 1:1 (print at 100 %): the eye openings at the fitted scale with the pupils, to hold to the face; with eyes: free, each piece the eyes look through with the sight hole to cut",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "usage.html",
+    "href": "usage.html",
+    "title": "Guide",
+    "section": "",
+    "text": "Generated glue tabs. The PDF’s traced tabs (about 5.6 mm) are replaced by wider ones, 7.5 mm by default (half of a 15 mm double-sided tape, so one strip fits), with sloped ends. Each tab is laid onto the face of the partner piece it glues to and clipped to that face, 0.8 mm inside its other edges, so a tab never runs over a fold and never has to bend. Where two big pieces meet (both at least 5000 mm², glue edge at least 25 mm) and at stress points you list under flaps: (piece ids or PDF numbers, e.g. around the nose; a twin follows), the longest glue of the seam gets a flap instead: the 7.5 mm tab along the whole edge plus a paper doll’s tongue in the middle, 15 mm wide (one full tape width, or the edge length on a shorter edge) and 18 mm long, trimmed only where it would cross a fold. Stress points are also found automatically from the folded 3D model (fold3d.json, stress.py): the mask rests on the head at its largest opening, each seam carries the paper hanging beyond it, and its stress is that weight times the sideways lever arm over the glued length squared, so horns, snout and other heavy parts on short seams score high. The top 10 % of seams (stress_top) get a flap. Bowser would get 49 flaps, 20 of them from stress. Mirror twins get mirrored tabs: the first twin’s tab side decides for both. Where a piece glues to its own twin (the centre seam), the tabs alternate between the two pieces along the seam. This holds the two halves in line while the glue sets, so a tab does not slide past its score line. Narrow pieces listed under tabs: outward: (ids or patterns, for example 24-* for teeth; twins follow) carry the tab on every seam they share with an unlisted piece, so it points out of the narrow piece where it is easy to reach. A tab moved to the other piece takes its label with it. Pairs that are not one tab and one plain edge keep the traced tab, and so does any tab with no room. The pieces grow (Bowser: about 15 % more card), so re-nest after changing tabs. Set the sizes, or turn this off, under tabs: in the YAML; --traced-tabs keeps the PDF’s tabs for one run.\nThe tab settings are the YAML’s tabs: block, see the lowpoly-trace manifest reference. make flaps adds the YAML’s tabs: extra_flaps: to an export that is already cut, so only those pieces need a recut.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "usage.html#generated-glue-tabs",
+    "href": "usage.html#generated-glue-tabs",
+    "title": "Guide",
+    "section": "",
+    "text": "Generated glue tabs. The PDF’s traced tabs (about 5.6 mm) are replaced by wider ones, 7.5 mm by default (half of a 15 mm double-sided tape, so one strip fits), with sloped ends. Each tab is laid onto the face of the partner piece it glues to and clipped to that face, 0.8 mm inside its other edges, so a tab never runs over a fold and never has to bend. Where two big pieces meet (both at least 5000 mm², glue edge at least 25 mm) and at stress points you list under flaps: (piece ids or PDF numbers, e.g. around the nose; a twin follows), the longest glue of the seam gets a flap instead: the 7.5 mm tab along the whole edge plus a paper doll’s tongue in the middle, 15 mm wide (one full tape width, or the edge length on a shorter edge) and 18 mm long, trimmed only where it would cross a fold. Stress points are also found automatically from the folded 3D model (fold3d.json, stress.py): the mask rests on the head at its largest opening, each seam carries the paper hanging beyond it, and its stress is that weight times the sideways lever arm over the glued length squared, so horns, snout and other heavy parts on short seams score high. The top 10 % of seams (stress_top) get a flap. Bowser would get 49 flaps, 20 of them from stress. Mirror twins get mirrored tabs: the first twin’s tab side decides for both. Where a piece glues to its own twin (the centre seam), the tabs alternate between the two pieces along the seam. This holds the two halves in line while the glue sets, so a tab does not slide past its score line. Narrow pieces listed under tabs: outward: (ids or patterns, for example 24-* for teeth; twins follow) carry the tab on every seam they share with an unlisted piece, so it points out of the narrow piece where it is easy to reach. A tab moved to the other piece takes its label with it. Pairs that are not one tab and one plain edge keep the traced tab, and so does any tab with no room. The pieces grow (Bowser: about 15 % more card), so re-nest after changing tabs. Set the sizes, or turn this off, under tabs: in the YAML; --traced-tabs keeps the PDF’s tabs for one run.\nThe tab settings are the YAML’s tabs: block, see the lowpoly-trace manifest reference. make flaps adds the YAML’s tabs: extra_flaps: to an export that is already cut, so only those pieces need a recut.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "usage.html#build-order",
+    "href": "usage.html#build-order",
+    "title": "Guide",
+    "section": "Build order",
+    "text": "Build order\nmake assembly works out the order to glue the pieces from the folded model and writes data/&lt;project&gt;/assembly.json (for the viewer) and assembly.csv (step, pieces, material, distance_mm, onto, starts_part, joins). A mask is glued from the inside, so every seam needs a hand behind it, and the way in is the neck, the largest opening. The order is a sweep from the pieces farthest from the neck towards it: a piece goes on once everything farther away is on, so the part of the model between it and the neck is still open. Hair and horn tips go first and the neck rim last, so nothing has to be pushed in after its seams are out of reach. Distance is measured along the model, from piece centre to piece centre over the glued seams. Mirror twins are one step and share its number. Among pieces nearly as far as the farthest (25 mm, --slack-mm), one that glues onto the step just placed wins, so the build stays in one place. Far parts that do not touch yet start their own sub-assembly (starts_part) and are joined when the sweep reaches them (joins). Bowser: 89 steps, 6 of which start a part (two in the hair, one at the horns, three in the yellow). The export uses the same order for the piece numbers (make export computes it, no need to run make assembly first).",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "usage.html#re-cutting-pieces-prototype",
+    "href": "usage.html#re-cutting-pieces-prototype",
+    "title": "Guide",
+    "section": "Re-cutting pieces (prototype)",
+    "text": "Re-cutting pieces (prototype)\nmake segment MATERIAL=green (or PIECES=piece-11-04,piece-11-05, twins added) cuts those pieces again from the folded 3D model (fold3d.json) instead of the PDF’s split. The faces are welded into one mesh, made exactly mirror-symmetric (corners move about 1 mm; --keep-shapes skips this), and merged greedily, both twins at once. A merge is kept only if the piece still lies flat without overlapping itself and fits A4 with room for tabs. The score counts seams shorter than one 15 mm tape strip first, then tiny pieces (under 600 mm²), then pieces, seams, cuts inside a piece and seam length. A seam is one straight run, so a zigzag of short edges counts as several seams. Colour boundaries stay seams. The PDF’s pieces are scored the same way for comparison. Output goes to data/&lt;project&gt;/segment/: &lt;name&gt;-{pdf,new}-pieces.csv, -seams.csv (length, short flag and load from stress.py), -{pdf,new}.svg (each piece flat: cuts solid, folds dashed, cuts inside a piece red) and &lt;name&gt;.png (both in 3D). RESTARTS=n adds randomised runs. Bowser’s green goes from 26 pieces with 11 short seams to 10 pieces with 2 (both at the eyebrow, a colour boundary). The result is not yet wired into the export (issue #68).\nmake partition MATERIAL=green solves the same problem exactly over a pool of candidate pieces: every piece the greedy runs build, every single face, and each grown by one neighbouring face, all checked to lie flat and fit. A set-partitioning program picks pieces so each face is in exactly one and twins are picked together; each piece is credited with the seam cost of every edge it folds, which makes the score linear. HiGHS (SciPy) is the default; SOLVER=gurobi uses Gurobi (the free pip licence stops at 2000 candidates, about the nose). The answer is the best over the pool, and is kept only if it beats the greedy on the full score.\nmake evolve MATERIAL=green searches re-cuts with an evolutionary algorithm, scored by seams and by sheets.\nAll three take FOLD3D=path/fold3d.json or CONFIG=data/&lt;project&gt;/&lt;project&gt;.yaml (the folded model next to it).",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "lowpoly-unfold",
+    "section": "",
+    "text": "Reworks a folded low poly papercraft model into a template that is easier to build. The input is the folded model (fold3d.json) from lowpoly-fold, made from a template traced by lowpoly-trace. It adds:\n\ngenerated glue tabs: 7.5 mm by default (half a 15 mm tape strip), mirrored between twins, never across a fold, flaps at stress points;\nbuild order: the order to glue the pieces, far from the neck first, twins together;\nhead fit: scale a mask to a head and mark where to cut the sight holes;\nre-cut pieces from the folded mesh: fewer pieces, no seam shorter than a tape strip.\n\nIt is the unfold stage of the lowpoly pipeline. With this package installed, lowpoly-trace’s own export draws the generated tabs and numbers the pieces in build order. See Install and Quickstart.",
+    "crumbs": [
+      "Home",
+      "lowpoly-unfold"
+    ]
+  }
+]
